@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地域と自治体の方へ｜おためし返納</title>
+<meta name="description" content="1本の便がなくなると、バスで病院や買い物に行けなくなる75歳以上の人は何人か。全国の市区町村ごとに調べた地図です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おためし返納">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="地域と自治体の方へ｜おためし返納">
+<meta property="og:description" content="1本の便がなくなると、バスで病院や買い物に行けなくなる75歳以上の人は何人か。全国の市区町村ごとに調べた地図です。">
+<meta property="og:url" content="https://kurashi-bus.github.io/otameshi-hennou/area.html">
+<meta property="og:image" content="https://kurashi-bus.github.io/otameshi-hennou/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="地域と自治体の方へ｜おためし返納">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashi-bus.github.io/otameshi-hennou/area.html">
+<meta name="theme-color" content="#0b6b3f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="areapage">
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-mark"/></svg><b>おためし返納</b></a>
+  <nav><a href="./">1週間の予定をつくる</a><a href="en.html" lang="en">English</a></nav>
+</header>
+<main class="area">
+  <section class="side">
+    <div class="tabs" role="tablist" aria-label="地図の種類" id="view"></div>
+    <div class="seg" role="radiogroup" aria-label="何をしに行くか" id="kind"></div>
+    <div id="head" class="ahead"></div>
+    <div class="search"><input id="q" type="search" autocomplete="off" placeholder="市区町村をさがす" aria-label="市区町村をさがす"><button type="button" id="all" hidden>全国にもどる</button></div>
+    <ul id="hits" class="hits" hidden></ul>
+    <div id="flex" class="alist yoyaku"></div>
+    <div id="list" class="alist"></div>
+    <div id="shut" class="alist"></div>
+    <div class="notes"><p>調べ方：停留所を「家」とみなし、歩ける時間は片道10分、乗り換えは1回まで、暗くなる前に帰る条件で、近い順に6か所の病院（病院という名前の施設）とスーパーを試しました。病院は、内科の受付時間に間に合うように着いて2時間、買い物は1時間の用事です。時刻は2027年1月18日〜24日の週です。</p><p>「1本の便にかかっている」は、その便だけを消して計算し直すと、どの曜日にも行って帰れなくなる所です。</p><p>人数は、国土交通省の500mごとの将来推計人口（2025年）を100mごとに分け、300m以内のバス停（鉄道の駅は800m以内）の結果を当てはめた推計です。時刻表のデータがないバス停や駅も近くにあり、ほかの便で行けるとわかっていない所は、「わからない」に入れました。車を使う人も入っています。</p><p>出典：国土数値情報（500mメッシュ別将来推計人口、バス停留所、鉄道）を加工して作成。<a href="data.html">使ったデータと計算のしかた</a></p><p>全国の結果の表は、<a href="data.html#open">だれでも使えるデータ（CSV）</a>にして配っています。</p><p class="contact">問い合わせ先：<a href="https://github.com/kurashi-bus/kurashi-bus.github.io/issues" target="_blank" rel="noopener">GitHub の Issues（だれでも読めます）</a></p></div>
+  </section>
+  <div class="amap"><div id="map"></div><ul class="legend" id="legend"></ul></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mark" viewBox="0 0 40 40"><rect x="18" y="20" width="4" height="19" rx="1" fill="#33463c"/><circle cx="20" cy="14" r="13" fill="#fff" stroke="#0b6b3f" stroke-width="2.4"/><path d="M7.600 11.200a13 13 0 0 1 24.800 0z" fill="#0b6b3f"/><path d="M8.600 20a13 13 0 0 0 22.800 0z" fill="#f2b705"/><path d="M13 15.600h14" stroke="#33463c" stroke-width="2.400" stroke-linecap="round"/></symbol></svg>
+<script type="module" src="area.js"></script>
+</body>
+</html>

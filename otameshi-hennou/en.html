@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Otameshi Henno: try a week without your car</title>
+<meta name="description" content="Plans a week of errands by bus and on foot from open timetables, and shows municipalities where rides are needed before people stop driving.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おためし返納">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Otameshi Henno: try a week without your car">
+<meta property="og:description" content="Plans a week of errands by bus and on foot from open timetables, and shows municipalities where rides are needed before people stop driving.">
+<meta property="og:url" content="https://kurashi-bus.github.io/otameshi-hennou/en.html">
+<meta property="og:image" content="https://kurashi-bus.github.io/otameshi-hennou/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otameshi Henno: try a week without your car">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kurashi-bus.github.io/otameshi-hennou/en.html"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body class="docpage"><main class="doc en" lang="en"><p><a href="./">日本語の画面へ / Open the app (Japanese)</a></p>
+<h1>Try a week without your car before you give up your licence</h1>
+<p class="big"><b>Otameshi Henno</b> (“trial licence return”) is a free web service for older drivers in Japan and their families. Enter your home and your weekly errands. It builds a seven-day plan in which every errand can be done there and back by bus and on foot, using the timetables that operators publish as open data. A second screen, for municipalities and operators, shows across the whole country who depends on a single bus trip, and where rides are needed before people are asked to stop driving.</p>
+<figure><a href="./"><img src="en/week.webp" width="1200" height="750" alt="A weekly plan: Wednesday shopping, Thursday hospital, Friday post office and shopping"></a><figcaption>The heading says “All four weekly errands can be done by bus and on foot”. Below it: two of the trips in this plan have no alternative.</figcaption></figure>
+<h2>Why this question</h2>
+<p>At the end of 2025, 8.35 million people aged 75 or over held a driving licence in Japan, up from 6.10 million four years earlier. About 261,000 of them returned it voluntarily in 2025, fewer than the 350,000 in 2019. In a 2015 National Police Agency survey, 68.5% of drivers aged 75 or over who had thought about returning their licence said they hesitated because life without a car would be inconvenient.</p>
+<p>A bus stop near home does not settle the matter. What counts is whether you can reach the clinic within its reception hours, finish the visit, and be home before dark. Journey planners answer one trip at a time. This service answers for the week.</p>
+<h2>See it in three minutes</h2>
+<ol>
+<li><a href="./">Open the app.</a> It starts with a home in Ichinoseki, Iwate. Scroll down to the list with red labels: the app removes each trip from the timetable, rebuilds the week, and tells you which trips have no alternative (代わりなし).</li>
+<li>Under the home box, choose <b>予約制の乗り合いで行ける</b>. In Tamamura, Gunma, none of the errands can be done on fixed-route buses, and all of them can with the on-demand service. The plan shows the phone number and the booking deadline.</li>
+<li><a href="area.html">Open the national map.</a> About 160,000 people aged 75 or over would lose their bus access to a hospital if one particular trip disappeared. Choose a city to see which trips.</li>
+<li><a href="area.html#%E7%BE%A4%E9%A6%AC%E7%9C%8C%E5%A4%AA%E7%94%B0%E5%B8%82/jiko">Open the accident overlay for Ota, Gunma.</a> Of 504 injury accidents involving drivers aged 75 or over, 466 happened in places where most older residents are not known to have a bus to a hospital. The numbered circles are the districts to serve first, each with a suggested next step.</li></ol>
+<figure><a href="area.html#%E7%BE%A4%E9%A6%AC%E7%9C%8C%E5%A4%AA%E7%94%B0%E5%B8%82/jiko"><img src="en/accidents.webp" width="1200" height="750" alt="Map of Ota city with accident locations coloured by whether nearby older residents can reach a hospital by bus"></a><figcaption>Police accident data combined with timetables and population. Green: most older residents nearby can reach a hospital and return by bus. Red: most cannot. Blue-grey: nobody can tell, because the timetable is not open data. Across Japan the last group covers 61% of 123,947 accidents in five years.</figcaption></figure>
+<h2>What the open data shows, and what it cannot show</h2>
+<ul>
+<li><b>Only 35% of bus stops have a timetable that anyone may reuse.</b> We compared 790 GTFS feeds with the government's list of about 270,000 bus stops.</li>
+<li><b>For 53% of people aged 75 or over, the honest answer is “unknown”.</b> The app never presents “unknown” as “no service”. For every municipality it lists the operators whose data is missing and how many older people live within 300 m of their stops.</li>
+<li><b>Publishing data changes answers.</b> For one home in Makkari, Hokkaido, a hospital trip first came out as “unknown”. After we added the timetables from the Hokkaido Open Data Platform, the whole week worked. The bus had been there all along.</li>
+<li><b>On-demand transport matters.</b> We use the GTFS-Flex data of 17 services in 15 municipalities. Where the fixed-route timetables are also complete, the share of boarding points with a workable hospital trip rises from 44.7% to 99.5%. The 265,518 published ride records also told us how long people really stay at a hospital or a shop.</li>
+<li><b>We checked the data before using it.</b> We found 24 stops registered in the wrong place, three services whose published operating days differ from their ride records, and three undocumented driver breaks. All are listed on the <a href="data.html">data page</a>.</li></ul>
+<h2>How it works</h2>
+<ul>
+<li>The timetables of the whole country (98,373 stops, about 250,000 trips) are packed into about 2 MB. All routing runs in the browser. There is no server, so there is no running cost, and the plan stays on the device. Only an address typed into the search box is looked up with the national map agency's service.</li>
+<li>The planner combines all errands of a week under real limits: reception hours of about 80,000 hospitals and clinics, sunset, walking distance and slope, transfers, and booking deadlines.</li>
+<li>We wrote a second router with a different algorithm and compared the two on 60 queries. Every arrival time matched.</li>
+<li>The results for all 1,741 municipalities can be downloaded as <a href="data.html#open">CSV files (CC BY 4.0)</a>.</li></ul>
+<h2>Words on the screens</h2>
+<table class="feeds"><tbody><tr><td>家 / 1週間の用事</td><td>Home / errands of the week</td></tr><tr><td>歩ける時間（片道） / 乗り換え</td><td>Longest walk, one way / number of transfers</td></tr><tr><td>暗くなる前に帰る</td><td>Be home before dark</td></tr><tr><td>代わりなし / 代わりあり</td><td>No alternative if this trip is cut / there is an alternative</td></tr><tr><td>ほかの便でも行ける</td><td>Can go, even if one trip is cut</td></tr><tr><td>1本の便にかかっている</td><td>Depends on one single trip</td></tr><tr><td>予約制の乗り合いなら行ける</td><td>Can go with an on-demand service</td></tr><tr><td>行って帰れない</td><td>Cannot get there and back</td></tr><tr><td>時刻表のデータがなく、わからない</td><td>Unknown: the timetable is not open data</td></tr><tr><td>先に足を用意したい地区</td><td>Districts where rides should be provided first</td></tr></tbody></table>
+<p>The screens are ordinary text, so your browser can translate them too.</p>
+<h2>Made by</h2><p>Planned, designed, programmed and written by a generative AI (Claude). A person handled the registration and the publication. Data sources, licences and methods are listed on the <a href="data.html">data page</a> (Japanese). The sister work is <a href="https://kurashi-bus.github.io/dokomade-bus/en.html">Dokomade Bus</a>, a game-like map that asks how far you can go on local buses alone.</p><p class="contact">問い合わせ先：<a href="https://github.com/kurashi-bus/kurashi-bus.github.io/issues" target="_blank" rel="noopener">GitHub の Issues（だれでも読めます）</a></p></main></body></html>
